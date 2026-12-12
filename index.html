@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#101114">
+    <meta name="description" content="Convert currencies instantly with live exchange rates, currency search and offline support.">
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./icon.svg">
+
+    <title>Currency Converter</title>
+
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <main class="app">
+        <header class="app-header">
+            <div class="brand-mark" aria-hidden="true">↗</div>
+            <h1>Currency Converter</h1>
+            <p>Convert currencies instantly</p>
+        </header>
+
+        <section class="converter-card" aria-label="Currency converter">
+
+            <div class="amount-section">
+                <label for="amount">Amount</label>
+                <input
+                    type="text"
+                    id="amount"
+                    value="0"
+                    inputmode="decimal"
+                    spellcheck="false"
+                    aria-label="Amount to convert"
+                >
+            </div>
+
+            <div class="currency-area">
+
+                <div class="currency-panel" id="fromPanel">
+                    <div class="currency-identity">
+                        <div class="currency-flag" id="fromFlag">🇺🇸</div>
+                        <div class="currency-code" id="fromCode">USD</div>
+                        <div class="currency-name" id="fromName">US Dollar</div>
+                    </div>
+
+                    <div class="currency-search-wrap">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <input
+                            type="search"
+                            id="fromSearch"
+                            class="currency-search"
+                            placeholder="Search currency"
+                            autocomplete="off"
+                            aria-label="Search source currency"
+                            aria-controls="fromOptions"
+                            aria-expanded="false"
+                        >
+                        <div
+                            class="currency-options"
+                            id="fromOptions"
+                            role="listbox"
+                            hidden
+                        ></div>
+                    </div>
+                </div>
+
+                <div class="swap-divider">
+                    <button
+                        type="button"
+                        id="swapButton"
+                        class="swap-button"
+                        aria-label="Swap currencies"
+                        title="Swap currencies"
+                    >⇅</button>
+                </div>
+
+                <div class="currency-panel" id="toPanel">
+                    <div class="currency-identity">
+                        <div class="currency-flag" id="toFlag">🇬🇭</div>
+                        <div class="currency-code" id="toCode">GHS</div>
+                        <div class="currency-name" id="toName">Ghanaian Cedi</div>
+                    </div>
+
+                    <div class="currency-search-wrap">
+                        <span class="search-icon" aria-hidden="true">⌕</span>
+                        <input
+                            type="search"
+                            id="toSearch"
+                            class="currency-search"
+                            placeholder="Search currency"
+                            autocomplete="off"
+                            aria-label="Search target currency"
+                            aria-controls="toOptions"
+                            aria-expanded="false"
+                        >
+                        <div
+                            class="currency-options"
+                            id="toOptions"
+                            role="listbox"
+                            hidden
+                        ></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="result-section">
+                <p class="result-label">Converted Amount</p>
+
+                <div
+                    id="result"
+                    class="result-value"
+                    aria-live="polite"
+                    aria-atomic="true"
+                >0.00</div>
+
+                <p
+                    id="rate"
+                    class="exchange-rate"
+                    aria-live="polite"
+                >Loading exchange rates...</p>
+            </div>
+
+            <div id="keypad" class="keypad" aria-label="Calculator keypad">
+
+                <button type="button" data-action="clear" class="key key-function">C</button>
+                <button type="button" data-action="delete" class="key key-function" aria-label="Delete last digit">⌫</button>
+                <button type="button" data-action="percent" class="key key-function">%</button>
+                <button type="button" data-key="÷" class="key key-operator">÷</button>
+
+                <button type="button" data-key="7" class="key">7</button>
+                <button type="button" data-key="8" class="key">8</button>
+                <button type="button" data-key="9" class="key">9</button>
+                <button type="button" data-key="×" class="key key-operator">×</button>
+
+                <button type="button" data-key="4" class="key">4</button>
+                <button type="button" data-key="5" class="key">5</button>
+                <button type="button" data-key="6" class="key">6</button>
+                <button type="button" data-key="-" class="key key-operator">−</button>
+
+                <button type="button" data-key="1" class="key">1</button>
+                <button type="button" data-key="2" class="key">2</button>
+                <button type="button" data-key="3" class="key">3</button>
+                <button type="button" data-key="+" class="key key-operator">+</button>
+
+                <button type="button" data-action="swap" class="key key-function" aria-label="Swap currencies">⇄</button>
+                <button type="button" data-key="0" class="key">0</button>
+                <button type="button" data-key="." class="key">.</button>
+                <button type="button" data-action="equals" class="key key-operator">=</button>
+
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <span class="footer-dot"></span>
+            <span>Currency Converter</span>
+        </footer>
+    </main>
+
+    <script src="./script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .catch(error => {
+                        console.error(
+                            "Service worker registration failed:",
+                            error
+                        );
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
