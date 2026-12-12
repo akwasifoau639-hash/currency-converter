@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Currency Converter</h1>
+
+    <div class="currency-box">
+
+        <label for="fromCurrency">From</label>
+
+        <select id="fromCurrency">
+            <option value="CNY">CNY</option>
+            <option value="USD">USD</option>
+            <option value="GHS">GHS</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+        </select>
+
+        <input id="amount" type="number" value="72" min="0">
+
+    </div>
+
+    <button id="swapButton" type="button">
+        ⇅ Swap currencies
+    </button>
+
+    <div class="currency-box">
+
+        <label for="toCurrency">To</label>
+
+        <select id="toCurrency">
+            <option value="GHS">GHS</option>
+            <option value="CNY">CNY</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+        </select>
+
+        <p id="result">Calculating...</p>
+
+    </div>
+
+    <p id="rate">Exchange rate will appear here.</p>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
